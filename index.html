@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AutoGenius</title>
+</head>
+<body>
+  <h1>🚗 AutoGenius - Devine la voiture</h1>
+  <p id="question"></p>
+  <input type="text" id="answer" placeholder="Ta réponse ici">
+  <button onclick="checkAnswer()">Valider</button>
+  <p id="result"></p>
+
+<script>
+const quiz = [
+  {
+    question: "Marque allemande avec le slogan Vorsprung durch Technik ?",
+    answer: "audi"
+  },
+  {
+    question: "Supercar italienne avec un taureau comme logo ?",
+    answer: "lamborghini"
+  },
+  {
+    question: "Marque spécialisée dans les voitures électriques fondée par Elon Musk ?",
+    answer: "tesla"
+  }
+];
+
+let current = 0;
+
+function loadQuestion() {
+  document.getElementById("question").innerText = quiz[current].question;
+}
+
+function checkAnswer() {
+  const userAnswer = document.getElementById("answer").value.toLowerCase();
+  if(userAnswer === quiz[current].answer){
+    document.getElementById("result").innerText = "✅ Bonne réponse !";
+  } else {
+    document.getElementById("result").innerText = "❌ Mauvaise réponse !";
+  }
+  current++;
+  if(current < quiz.length){
+    loadQuestion();
+  } else {
+    document.getElementById("question").innerText = "🎉 Jeu terminé !";
+  }
+}
+
+loadQuestion();
+</script>
+</body>
+</html>
